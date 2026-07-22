@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "async": true,
+            "statusMessage": "Starting Expo web preview on :8081",
+            "command": "if (-not (Get-NetTCPConnection -LocalPort 8081 -State Listen -ErrorAction SilentlyContinue)) { Start-Process -WindowStyle Hidden -FilePath 'cmd.exe' -ArgumentList '/c','npx expo start --web --port 8081' -WorkingDirectory 'D:\\AI project\\dividend_tracker_bvb' }"
+          }
+        ]
+      }
+    ]
+  }
+}
